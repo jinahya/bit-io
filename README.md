@@ -5,7 +5,7 @@
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.jinahya/bit-io.svg)](https://central.sonatype.com/artifact/io.github.jinahya/bit-io)
 [![javadoc](https://javadoc.io/badge2/io.github.jinahya/bit-io/javadoc.svg)](https://javadoc.io/doc/io.github.jinahya/bit-io)
 
-A small zero-dependency Java library for bit-level I/O, with retro-translated artifacts for legacy JVMs.
+A small zero-dependency Java library for bit-level I/O.
 
 `bit-io` reads and writes values that are not aligned to octet boundaries, such as a `1`-bit `boolean`, a `6`-bit
 unsigned `int`, or a `47`-bit signed `long`.
@@ -17,6 +17,11 @@ output.writeUnsignedInt(6, 42);     // 6-bit unsigned int
 output.writeLong(47, -1L);          // 47-bit signed long
 output.align(1);                    // flush the trailing partial byte
 ```
+
+Bits are read and written most significant bit first: the first bit written is the high bit of the first byte. The
+`…Le` methods (`readInt32Le`, `writeHalf16Le`, …) change the byte order of a value, not the bit order. Formats that pack
+bits least significant bit first, such as DEFLATE, GIF's LZW, or Brotli, are not supported; use a dedicated decoder for
+those (e.g., `java.util.zip` for DEFLATE).
 
 ## Install
 

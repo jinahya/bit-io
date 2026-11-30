@@ -20,11 +20,11 @@ package com.github.jinahya.bit.io;
  * #L%
  */
 
+import jakarta.enterprise.inject.Disposes;
+import jakarta.enterprise.inject.Produces;
+import jakarta.enterprise.inject.spi.InjectionPoint;
 import lombok.extern.slf4j.Slf4j;
 
-import javax.enterprise.inject.Disposes;
-import javax.enterprise.inject.Produces;
-import javax.enterprise.inject.spi.InjectionPoint;
 import java.io.DataOutputStream;
 import java.io.IOException;
 

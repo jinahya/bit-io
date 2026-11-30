@@ -71,10 +71,8 @@ Build with JDK 25 and Maven 3.9+ (or `./mvnw`). The jar targets Java 17 (`--rele
 `MemorySegment` adapters in `src/main/java22` (`--release 22`); the tests compile with `--release 25`:
 
 ```sh
-mvn verify                    # unit + integration tests; no access to external sites needed
-mvn -Pjapicmp package         # compares the public API with the previous release
-mvn -Plive-sources verify     # also checks test vectors against the live standards documents
-mvn -Pkotlin-compat-2.4.20-Beta1 test   # Kotlin interop tests
+mvn verify                    # builds and runs the unit tests
+./_kotlin.sh                  # Kotlin interop tests, once per kotlin-compat-* profile (2.2, 2.3, 2.4)
 ```
 
 See [Building](https://github.com/jinahya/bit-io/wiki/Building) in the wiki for details.

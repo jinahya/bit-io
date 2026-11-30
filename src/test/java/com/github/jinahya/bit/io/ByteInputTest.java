@@ -20,13 +20,13 @@ package com.github.jinahya.bit.io;
  * #L%
  */
 
+import jakarta.enterprise.inject.Instance;
+import jakarta.inject.Inject;
 import lombok.extern.slf4j.Slf4j;
-import org.jboss.weld.junit5.WeldJunit5Extension;
+import org.jboss.weld.junit.jupiter.WeldJunit5Extension;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
-import javax.enterprise.inject.Instance;
-import javax.inject.Inject;
 import java.io.IOException;
 
 import static java.util.Objects.requireNonNull;

@@ -143,7 +143,7 @@ class WireFormatBaselineTest {
         add("deprecated-long-signed", o -> o.writeLong(false, 47, -1L), i -> Long.toString(i.readLong(false, 47)));
         // ----------------------------------------------------------------------------------------- floating points
         for (final float value : new float[]{1.5f, -0.0f, 0.25f, 65504f, 5.96e-8f, Float.POSITIVE_INFINITY,
-                                             Float.NaN}) {
+                Float.NaN}) {
             add("half16-" + floatBits(value), o -> o.writeHalf16(value), i -> floatBits(i.readHalf16()));
         }
         add("half16le-1.5", o -> o.writeHalf16Le(1.5f), i -> floatBits(i.readHalf16Le()));
@@ -165,7 +165,7 @@ class WireFormatBaselineTest {
         add("double-5-20", o -> o.writeDouble(5, 20, -2.5), i -> doubleBits(i.readDouble(5, 20)));
         add("double-4-8-saturate", o -> o.writeDouble(4, 8, 1e300), i -> doubleBits(i.readDouble(4, 8)));
         for (final long bits : new long[]{Double.doubleToRawLongBits(Math.E), 0x8000000000000000L, 1L,
-                                          0x7ff0000000000001L}) {
+                0x7ff0000000000001L}) {
             final double value = Double.longBitsToDouble(bits);
             add("double64-" + Long.toHexString(bits), o -> o.writeDouble64(value),
                 i -> doubleBits(i.readDouble64()));

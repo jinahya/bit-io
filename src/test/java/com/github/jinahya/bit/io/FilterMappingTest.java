@@ -86,7 +86,8 @@ class FilterMappingTest {
     @Test
     void rejectsNullArguments() {
         final BitReader<Integer> reader = input -> 3;
-        final BitWriter<Integer> writer = (output, value) -> { };
+        final BitWriter<Integer> writer = (output, value) -> {
+        };
         assertEquals("delegate is null", assertThrows(
                 NullPointerException.class, () -> FilterBitReaders.mapping(null, v -> v)).getMessage());
         assertEquals("mapper is null", assertThrows(

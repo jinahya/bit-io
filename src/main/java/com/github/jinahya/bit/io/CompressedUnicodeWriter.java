@@ -32,8 +32,8 @@ import static com.github.jinahya.bit.io.CompressedUnicodeUtils.TYPE_SIZE;
 import static com.github.jinahya.bit.io.CompressedUnicodeUtils.isSurrogate;
 
 /**
- * A {@link BitWriter} for writing compressed Unicode strings: a length in code points, followed by each code point as
- * a block type and the payload bits of the corresponding UTF-8 sequence. Obtained via
+ * A {@link BitWriter} for writing compressed Unicode strings: a length in code points, followed by each code point as a
+ * block type and the payload bits of the corresponding UTF-8 sequence. Obtained via
  * {@link StringWriter#ofCompressedUnicode(int)}.
  *
  * @author Jin Kwon &lt;onacit_at_gmail.com&gt;
@@ -69,7 +69,6 @@ class CompressedUnicodeWriter
             writeCodePoint(output, codePoint);
         }
     }
-
 
     private static void writeCodePoint(final BitOutput output, final int codePoint) throws IOException {
         if (codePoint <= 0x7F) {

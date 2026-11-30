@@ -51,8 +51,7 @@ public final class FilterBitWriters {
     }
 
     /**
-     * Returns a new filter writer that maps values with specified function before writing them to specified
-     * delegate.
+     * Returns a new filter writer that maps values with specified function before writing them to specified delegate.
      * <pre>{@code
      * BitWriter<Integer> sink = (output, value) -> output.writeUnsignedInt(8, value);
      * FilterBitWriter<String, Integer> writer = FilterBitWriters.mapping(sink, String::length);

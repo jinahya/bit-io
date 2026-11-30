@@ -119,7 +119,6 @@ class CompressedUnicodeTest {
         assertEquals(value, new CompressedUnicodeReader(8).read(input(write(new CompressedUnicodeWriter(8), value))));
     }
 
-
     private static BitInput input(final byte[] bytes) {
         return new DefaultBitInput(new StreamByteInput(new ByteArrayInputStream(bytes)));
     }

@@ -31,8 +31,8 @@ import static com.github.jinahya.bit.io.CompressedUnicodeUtils.TYPE_SIZE;
 import static com.github.jinahya.bit.io.CompressedUnicodeUtils.isSurrogate;
 
 /**
- * A {@link BitReader} for reading compressed Unicode strings: a length in code points, followed by each code point as
- * a block type and the payload bits of the corresponding UTF-8 sequence. Obtained via
+ * A {@link BitReader} for reading compressed Unicode strings: a length in code points, followed by each code point as a
+ * block type and the payload bits of the corresponding UTF-8 sequence. Obtained via
  * {@link StringReader#ofCompressedUnicode(int)}.
  *
  * @author Jin Kwon &lt;onacit_at_gmail.com&gt;

@@ -29,9 +29,9 @@ import java.lang.foreign.ValueLayout;
  *
  * <p>Offsets are {@code long}s, so a segment may exceed the {@code 2 GiB} limit of a {@link java.nio.ByteBuffer};
  * the segment may be on-heap, native, or memory-mapped. Writing past the end of the segment throws an
- * {@link IOException}. Writing to a read-only segment throws its {@link IllegalArgumentException}, and accessing
- * a segment whose arena has been closed, or from a thread other than its owner, throws its
- * {@link IllegalStateException} or {@link WrongThreadException}, unchanged.</p>
+ * {@link IOException}. Writing to a read-only segment throws its {@link IllegalArgumentException}, and accessing a
+ * segment whose arena has been closed, or from a thread other than its owner, throws its {@link IllegalStateException}
+ * or {@link WrongThreadException}, unchanged.</p>
  *
  * <p>This class requires Java 22, and is present only in the Java 22 part of the multi-release jar.</p>
  *
@@ -65,8 +65,8 @@ public class SegmentByteOutput
 
     /**
      * {@inheritDoc} The {@code write(int)} method of {@code SegmentByteOutput} class sets the byte at the current
-     * {@link #getOffset() offset} of the segment, and increases the offset by {@code 1}. The offset is left
-     * unchanged when the access fails.
+     * {@link #getOffset() offset} of the segment, and increases the offset by {@code 1}. The offset is left unchanged
+     * when the access fails.
      *
      * @param value {@inheritDoc}
      * @throws IOException if the current offset is not less than the size of the segment.

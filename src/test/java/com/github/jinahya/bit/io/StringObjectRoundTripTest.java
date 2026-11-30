@@ -59,7 +59,7 @@ class StringObjectRoundTripTest {
     @Test
     void charsetConstructorsWriteTheSameBytesAsCharsetNames() throws IOException {
         for (final Charset charset : new Charset[]{StandardCharsets.UTF_8, StandardCharsets.UTF_16BE,
-                                                   StandardCharsets.ISO_8859_1, StandardCharsets.US_ASCII}) {
+                StandardCharsets.ISO_8859_1, StandardCharsets.US_ASCII}) {
             final String value = "caf\u00e9 \uc138\uacc4";
             final byte[] byCharset = writeDirect(new StringWriter(8, charset), value);
             assertArrayEquals(writeDirect(new StringWriter(8, charset.name()), value), byCharset, charset.name());

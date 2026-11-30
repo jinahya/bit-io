@@ -30,8 +30,8 @@ import java.lang.foreign.ValueLayout;
  *
  * <p>Offsets are {@code long}s, so a segment may exceed the {@code 2 GiB} limit of a {@link java.nio.ByteBuffer};
  * the segment may be on-heap, native, or memory-mapped. Reading past the end of the segment throws an
- * {@link EOFException}. Accessing a segment whose arena has been closed, or from a thread other than its owner,
- * throws the {@link IllegalStateException} or {@link WrongThreadException} of {@link MemorySegment}, unchanged.</p>
+ * {@link EOFException}. Accessing a segment whose arena has been closed, or from a thread other than its owner, throws
+ * the {@link IllegalStateException} or {@link WrongThreadException} of {@link MemorySegment}, unchanged.</p>
  *
  * <p>This class requires Java 22, and is present only in the Java 22 part of the multi-release jar.</p>
  *

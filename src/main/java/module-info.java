@@ -28,11 +28,4 @@
  */
 module io.github.jinahya.bit.io {
     exports com.github.jinahya.bit.io;
-    exports com.github.jinahya.bit.io.miscellaneous.ieee;
-    exports com.github.jinahya.bit.io.miscellaneous.ietf;
-    exports com.github.jinahya.bit.io.miscellaneous.itu;
-    exports com.github.jinahya.bit.io.miscellaneous.microsoft;
-    exports com.github.jinahya.bit.io.miscellaneous.mongodb;
-    exports com.github.jinahya.bit.io.miscellaneous.sqlite;
-    exports com.github.jinahya.bit.io.miscellaneous.w3c;
 }

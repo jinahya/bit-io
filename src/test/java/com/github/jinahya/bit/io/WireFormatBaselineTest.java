@@ -20,33 +20,6 @@ package com.github.jinahya.bit.io;
  * #L%
  */
 
-import com.github.jinahya.bit.io.miscellaneous.ieee.Decimal;
-import com.github.jinahya.bit.io.miscellaneous.ieee.Decimal128Dpd;
-import com.github.jinahya.bit.io.miscellaneous.ieee.Decimal32Dpd;
-import com.github.jinahya.bit.io.miscellaneous.ieee.Decimal64Dpd;
-import com.github.jinahya.bit.io.miscellaneous.ietf.CborDeterministicInt;
-import com.github.jinahya.bit.io.miscellaneous.ietf.CborGenericInt;
-import com.github.jinahya.bit.io.miscellaneous.ietf.CborSimpleValue;
-import com.github.jinahya.bit.io.miscellaneous.ietf.HpackPrefixInteger;
-import com.github.jinahya.bit.io.miscellaneous.ietf.RiceFLAC;
-import com.github.jinahya.bit.io.miscellaneous.ietf.UuidRfc9562Bytes;
-import com.github.jinahya.bit.io.miscellaneous.itu.Asn1Base128TagNumber;
-import com.github.jinahya.bit.io.miscellaneous.itu.Asn1BerBoolean;
-import com.github.jinahya.bit.io.miscellaneous.itu.Asn1BerInteger;
-import com.github.jinahya.bit.io.miscellaneous.itu.Asn1BerLength;
-import com.github.jinahya.bit.io.miscellaneous.itu.Asn1DerBoolean;
-import com.github.jinahya.bit.io.miscellaneous.itu.Asn1DerInteger;
-import com.github.jinahya.bit.io.miscellaneous.itu.Asn1DerLength;
-import com.github.jinahya.bit.io.miscellaneous.itu.Asn1Oid;
-import com.github.jinahya.bit.io.miscellaneous.itu.Asn1OidSubidentifier;
-import com.github.jinahya.bit.io.miscellaneous.itu.ExpGolombSE;
-import com.github.jinahya.bit.io.miscellaneous.itu.ExpGolombUE;
-import com.github.jinahya.bit.io.miscellaneous.itu.GolombJPEGLS;
-import com.github.jinahya.bit.io.miscellaneous.microsoft.Hierarchyid;
-import com.github.jinahya.bit.io.miscellaneous.mongodb.BsonDecimal128;
-import com.github.jinahya.bit.io.miscellaneous.sqlite.SqliteVarint;
-import com.github.jinahya.bit.io.miscellaneous.w3c.Leb128Reader;
-import com.github.jinahya.bit.io.miscellaneous.w3c.Leb128Writer;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestFactory;
@@ -56,7 +29,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -239,83 +211,6 @@ class WireFormatBaselineTest {
                   BitReaders.nullable(new StringReader(8, "UTF-8")), null);
         addObject("nullable-value", BitWriters.nullable(new StringWriter(8, "UTF-8")),
                   BitReaders.nullable(new StringReader(8, "UTF-8")), "x");
-        // ---------------------------------------------------------------------------------------- miscellaneous.w3c
-        addLong("leb128-unsigned", Leb128Writer.UNSIGNED, Leb128Reader.UNSIGNED, 624485L, Long.MAX_VALUE);
-        addLong("leb128-signed", Leb128Writer.SIGNED, Leb128Reader.SIGNED, -123456L, Long.MIN_VALUE);
-        // ---------------------------------------------------------------------------------------- miscellaneous.itu
-        addLong("expgolomb-ue", ExpGolombUE.INSTANCE, ExpGolombUE.INSTANCE, 0L, 42L);
-        addLong("expgolomb-se", ExpGolombSE.INSTANCE, ExpGolombSE.INSTANCE, -7L, 7L);
-        addLong("golomb-jpegls-2", GolombJPEGLS.of(2), GolombJPEGLS.of(2), -5L, 3L);
-        addLong("golomb-jpegls-0", GolombJPEGLS.of(0), GolombJPEGLS.of(0), 3L);
-        for (final boolean value : new boolean[]{true, false}) {
-            add("asn1-ber-boolean-" + value, o -> o.writeBoolean(Asn1BerBoolean.INSTANCE, value),
-                i -> Boolean.toString(i.readBoolean(Asn1BerBoolean.INSTANCE)));
-            add("asn1-der-boolean-" + value, o -> o.writeBoolean(Asn1DerBoolean.INSTANCE, value),
-                i -> Boolean.toString(i.readBoolean(Asn1DerBoolean.INSTANCE)));
-        }
-        addLong("asn1-ber-length", Asn1BerLength.INSTANCE, Asn1BerLength.INSTANCE, 127L, 128L, 70000L);
-        add("asn1-ber-length-indefinite", Asn1BerLength::writeBerIndefiniteLength, i -> {
-            Asn1BerLength.readBerIndefiniteLength(i);
-            return "indefinite";
-        });
-        addLong("asn1-der-length", Asn1DerLength.INSTANCE, Asn1DerLength.INSTANCE, 300L);
-        for (final long value : new long[]{-129L, 255L}) {
-            addObject("asn1-ber-integer-" + value, Asn1BerInteger.INSTANCE, Asn1BerInteger.INSTANCE,
-                      BigInteger.valueOf(value));
-            addObject("asn1-der-integer-" + value, Asn1DerInteger.INSTANCE, Asn1DerInteger.INSTANCE,
-                      BigInteger.valueOf(value));
-        }
-        addObject("asn1-oid", Asn1Oid.INSTANCE, Asn1Oid.INSTANCE, new long[]{1L, 2L, 840L, 113549L});
-        addLong("asn1-tag-number", Asn1Base128TagNumber.INSTANCE, Asn1Base128TagNumber.INSTANCE, 31L, 300L);
-        addLong("asn1-oid-subidentifier", Asn1OidSubidentifier.INSTANCE, Asn1OidSubidentifier.INSTANCE, 113549L);
-        // --------------------------------------------------------------------------------------- miscellaneous.ietf
-        addLong("cbor-generic", CborGenericInt.INSTANCE, CborGenericInt.INSTANCE, 24L, -100L, 1000000000000L);
-        addLong("cbor-deterministic", CborDeterministicInt.INSTANCE, CborDeterministicInt.INSTANCE, -24L, 500L);
-        for (final int value : new int[]{20, 100}) {
-            add("cbor-simple-" + value, o -> o.writeInt(CborSimpleValue.INSTANCE, value),
-                i -> Integer.toString(i.readInt(CborSimpleValue.INSTANCE)));
-        }
-        addLong("hpack-5", HpackPrefixInteger.of(5), HpackPrefixInteger.of(5), 10L, 1337L);
-        addLong("hpack-8", HpackPrefixInteger.of(8), HpackPrefixInteger.of(8), 42L);
-        addLong("rice-flac-4", RiceFLAC.of(4), RiceFLAC.of(4), -3L, 100L);
-        addLong("rice-flac-0", RiceFLAC.of(0), RiceFLAC.of(0), 2L);
-        addObject("uuid-rfc9562", UuidRfc9562Bytes.INSTANCE, UuidRfc9562Bytes.INSTANCE,
-                  new byte[]{0x01, 0x23, 0x45, 0x67, (byte) 0x89, (byte) 0xab, (byte) 0xcd, (byte) 0xef,
-                             0x01, 0x23, 0x45, 0x67, (byte) 0x89, (byte) 0xab, (byte) 0xcd, (byte) 0xef});
-        // --------------------------------------------------------------------------------------- miscellaneous.ieee
-        for (final String value : new String[]{"-7.50", "1234567", "1E-101", "NaN12", "-sNaN", "Infinity"}) {
-            addObject("decimal32-" + value, Decimal32Dpd.INSTANCE, Decimal32Dpd.INSTANCE, Decimal.parse(value));
-        }
-        for (final String value : new String[]{"1.234567890123456E+384", "-0", "1E-398"}) {
-            addObject("decimal64-" + value, Decimal64Dpd.INSTANCE, Decimal64Dpd.INSTANCE, Decimal.parse(value));
-        }
-        for (final String value : new String[]{"9.999999999999999999999999999999999E+6144", "-sNaN", "1E-6176"}) {
-            addObject("decimal128-" + value, Decimal128Dpd.INSTANCE, Decimal128Dpd.INSTANCE, Decimal.parse(value));
-        }
-        // ------------------------------------------------------------------------------------ miscellaneous.mongodb
-        for (final String value : new String[]{"1E+3", "-0", "Infinity", "-NaN",
-                                               "1234567890123456789012345678901234"}) {
-            addObject("bson-decimal128-" + value, BsonDecimal128.INSTANCE, BsonDecimal128.INSTANCE,
-                      Decimal.parse(value));
-        }
-        // ------------------------------------------------------------------------------------- miscellaneous.sqlite
-        addLong("sqlite-varint", SqliteVarint.INSTANCE, SqliteVarint.INSTANCE, 0L, 2287L, -1L, 1L << 56);
-        // ---------------------------------------------------------------------------------- miscellaneous.microsoft
-        for (final String value : new String[]{"/", "/1/", "/1/-2.18/", "/0.3.-7/4294972496/"}) {
-            add("hierarchyid-" + value, o -> {
-                final byte[] bytes = Hierarchyid.parse(value).getBytes();
-                o.writeUnsignedInt(8, bytes.length);
-                for (final byte b : bytes) {
-                    o.writeByte8(b);
-                }
-            }, i -> {
-                final byte[] bytes = new byte[i.readUnsignedInt(8)];
-                for (int j = 0; j < bytes.length; j++) {
-                    bytes[j] = i.readByte8();
-                }
-                return Hierarchyid.decode(bytes).toString();
-            });
-        }
     }
 
     private static <T> void addObject(final String name, final BitWriter<? super T> writer,

@@ -43,16 +43,20 @@ This is intentional: the multi-release format asks every version of a jar to exp
 classes take a `MemorySegment`, which Java 17 doesn't have. The JVM, build tools, and OSGi don't apply that check; on
 Java 17–21 the classes are simply absent.
 
+### Upgrading from 5.x
+
+- The format codecs in `com.github.jinahya.bit.io.miscellaneous.*` (ASN.1, CBOR, HPACK, Exp-Golomb, Rice, LEB128,
+  IEEE 754 DPD decimals, BSON Decimal128, SQLite varint, UUID/GUID, `hierarchyid`) moved to
+  [bit-io-ext](https://github.com/jinahya/bit-io-ext). Add that dependency and change the imports from
+  `com.github.jinahya.bit.io.miscellaneous.<org>` to `io.github.jinahya.bit.io.ext.<org>`; class names and wire
+  formats are unchanged.
+- `FilterBitReaders.mapping` / `FilterBitWriters.mapping` stay in bit-io.
+
 ### Upgrading from 4.x
 
 - The minimum runtime is Java 17.
-- The deprecated aliases in `com.github.jinahya.bit.io.miscellaneous` are removed; import the same class names from
-  its subpackages: `itu` (ASN.1, Exp-Golomb, JPEG-LS Golomb), `ietf` (CBOR, HPACK, FLAC Rice, UUID bytes), and `w3c`
-  (LEB128). Code compiled against the old names must be recompiled.
 - Wire formats are unchanged; data written by 4.x reads identically.
-- The `java.util.UUID` codecs and mapping filters of [bit-io-ext](https://github.com/jinahya/bit-io-ext) are now part of
-  bit-io: `miscellaneous.ietf.UuidRfc9562`, `miscellaneous.microsoft.MicrosoftGuid` (with `MicrosoftGuidBytes`), and
-  `FilterBitReaders.mapping` / `FilterBitWriters.mapping`.
+- For the codecs formerly in `com.github.jinahya.bit.io.miscellaneous`, see bit-io-ext (above).
 
 ## Documentation
 

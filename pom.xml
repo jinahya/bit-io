@@ -10,7 +10,7 @@
 
   <groupId>io.github.jinahya</groupId>
   <artifactId>bit-io</artifactId>
-  <version>5.1.2-SNAPSHOT</version>
+  <version>6.0.0-SNAPSHOT</version>
   <packaging>jar</packaging>
 
   <name>${project.artifactId}</name>
@@ -166,7 +166,7 @@
           <exportScr>true</exportScr>
           <instructions>
             <!-- explicit; otherwise bnd exports META-INF/versions/22 as a package -->
-            <Export-Package>com.github.jinahya.bit.io,com.github.jinahya.bit.io.miscellaneous.*</Export-Package>
+            <Export-Package>com.github.jinahya.bit.io</Export-Package>
             <Multi-Release>true</Multi-Release>
             <_include>-bnd.bnd</_include>
           </instructions>

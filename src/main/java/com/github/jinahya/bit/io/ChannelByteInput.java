@@ -63,6 +63,20 @@ class ChannelByteInput
         this.buffered = new BufferByteInput(buffer);
     }
 
+    /**
+     * Creates a new instance with specified channel and a newly {@link ByteBuffer#allocate(int) allocated} buffer of
+     * specified capacity.
+     *
+     * @param source   the channel from which bytes are read; must not be {@code null}.
+     * @param capacity the capacity of the internal buffer; must be positive.
+     * @throws NullPointerException     if {@code source} is {@code null}.
+     * @throws IllegalArgumentException if {@code capacity} is not positive.
+     * @see #ChannelByteInput(ReadableByteChannel, ByteBuffer)
+     */
+    public ChannelByteInput(final ReadableByteChannel source, final int capacity) {
+        this(source, ByteBuffer.allocate(_Utils.requireValidBufferCapacity(capacity)));
+    }
+
     // -----------------------------------------------------------------------------------------------------------------
     @Override
     public String toString() {

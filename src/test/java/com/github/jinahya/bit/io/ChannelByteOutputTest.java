@@ -69,4 +69,27 @@ public class ChannelByteOutputTest {
         assertThrows(IllegalArgumentException.class,
                      () -> new ChannelByteOutput(new BlackByteChannel(), allocate(0)));
     }
+
+    @Test
+    public void writeToChannelWithCapacity() throws IOException {
+        final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        final WritableByteChannel channel = Channels.newChannel(bytes);
+        final ChannelByteOutput output = new ChannelByteOutput(channel, 2);
+
+        output.write(0x11);
+        assertArrayEquals(new byte[0], bytes.toByteArray()); // buffered; not yet drained
+        output.write(0x22);
+        assertArrayEquals(new byte[]{0x11, 0x22}, bytes.toByteArray()); // full; drained
+    }
+
+    @Test
+    public void constructorWithCapacityRejectsNullChannel() {
+        assertThrows(NullPointerException.class, () -> new ChannelByteOutput(null, 1));
+    }
+
+    @Test
+    public void constructorWithCapacityRejectsNonPositiveCapacity() {
+        assertThrows(IllegalArgumentException.class, () -> new ChannelByteOutput(new BlackByteChannel(), 0));
+        assertThrows(IllegalArgumentException.class, () -> new ChannelByteOutput(new BlackByteChannel(), -1));
+    }
 }

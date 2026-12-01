@@ -68,6 +68,20 @@ class ChannelByteOutput
         this.buffered = new BufferByteOutput(buffer);
     }
 
+    /**
+     * Creates a new instance with specified channel and a newly {@link ByteBuffer#allocate(int) allocated} buffer of
+     * specified capacity.
+     *
+     * @param target   the channel to which bytes are written; must not be {@code null}.
+     * @param capacity the capacity of the internal buffer; must be positive.
+     * @throws NullPointerException     if {@code target} is {@code null}.
+     * @throws IllegalArgumentException if {@code capacity} is not positive.
+     * @see #ChannelByteOutput(WritableByteChannel, ByteBuffer)
+     */
+    public ChannelByteOutput(final WritableByteChannel target, final int capacity) {
+        this(target, ByteBuffer.allocate(_Utils.requireValidBufferCapacity(capacity)));
+    }
+
     // -----------------------------------------------------------------------------------------------------------------
     @Override
     public String toString() {

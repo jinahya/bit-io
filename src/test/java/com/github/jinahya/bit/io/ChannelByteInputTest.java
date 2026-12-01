@@ -145,4 +145,27 @@ public class ChannelByteInputTest {
         assertThrows(IllegalArgumentException.class,
                      () -> new ChannelByteInput(new WhiteByteChannel(), allocate(0)));
     }
+
+    @Test
+    public void readFromChannelWithCapacity() throws IOException {
+        final byte[] bytes = {0x00, 0x7F, (byte) 0xFF};
+        final ReadableByteChannel channel = Channels.newChannel(new ByteArrayInputStream(bytes));
+        final ChannelByteInput input = new ChannelByteInput(channel, 2);
+
+        assertEquals(0x00, input.read());
+        assertEquals(0x7F, input.read());
+        assertEquals(0xFF, input.read());
+        assertThrows(EOFException.class, input::read);
+    }
+
+    @Test
+    public void constructorWithCapacityRejectsNullChannel() {
+        assertThrows(NullPointerException.class, () -> new ChannelByteInput(null, 1));
+    }
+
+    @Test
+    public void constructorWithCapacityRejectsNonPositiveCapacity() {
+        assertThrows(IllegalArgumentException.class, () -> new ChannelByteInput(new WhiteByteChannel(), 0));
+        assertThrows(IllegalArgumentException.class, () -> new ChannelByteInput(new WhiteByteChannel(), -1));
+    }
 }

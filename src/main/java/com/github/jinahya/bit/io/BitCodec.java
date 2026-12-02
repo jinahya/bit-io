@@ -58,18 +58,17 @@ public interface BitCodec<T>
     static <T> BitCodec<T> of(final BitReader<? extends T> reader, final BitWriter<? super T> writer) {
         Objects.requireNonNull(reader, "reader is null");
         Objects.requireNonNull(writer, "writer is null");
-        return new BitCodec<T>() {
+        return new BitCodec<T>() { // @formatter:off
             @Override
             public T read(final BitInput input) throws IOException {
                 Objects.requireNonNull(input, "input is null");
                 return reader.read(input);
             }
-
             @Override
             public void write(final BitOutput output, final T value) throws IOException {
                 Objects.requireNonNull(output, "output is null");
                 writer.write(output, value);
-            }
+            } // @formatter:on
         };
     }
 }

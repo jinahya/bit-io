@@ -32,6 +32,7 @@ import java.io.IOException;
  * @param <T> value type parameter
  * @author Jin Kwon &lt;onacit_at_gmail.com&gt;
  * @see BitWriter
+ * @see BitCodec
  * @see FilterBitReader
  */
 @FunctionalInterface

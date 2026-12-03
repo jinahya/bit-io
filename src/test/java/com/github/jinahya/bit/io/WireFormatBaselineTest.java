@@ -192,13 +192,13 @@ class WireFormatBaselineTest {
             return a + "," + i.readBoolean();
         });
         // ------------------------------------------------------------------------------------------------- objects
-        addObject("bytes-signed8", new ByteArrayWriter.Signed8(16), new ByteArrayReader.Signed8(16),
+        addObject("bytes-signed8", new ByteArrayWriter(16, false, Byte.SIZE), new ByteArrayReader(16, false, Byte.SIZE),
                   new byte[]{1, -2, 127});
-        addObject("bytes-unsigned7", new ByteArrayWriter.Unsigned7(5), new ByteArrayReader.Unsigned7(5),
+        addObject("bytes-unsigned7", new ByteArrayWriter(5, true, Byte.SIZE - 1), new ByteArrayReader(5, true, Byte.SIZE - 1),
                   new byte[]{0, 127});
-        addObject("bytes-signed-5", new ByteArrayWriter.Signed(10, 5), new ByteArrayReader.Signed(10, 5),
+        addObject("bytes-signed-5", new ByteArrayWriter(10, false, 5), new ByteArrayReader(10, false, 5),
                   new byte[]{-16, 15});
-        addObject("bytes-unsigned-3", new ByteArrayWriter.Unsigned(6, 3), new ByteArrayReader.Unsigned(6, 3),
+        addObject("bytes-unsigned-3", new ByteArrayWriter(6, true, 3), new ByteArrayReader(6, true, 3),
                   new byte[]{0, 7});
         addObject("string-utf8", new StringWriter(16, "UTF-8"), new StringReader(16, "UTF-8"),
                   "héllo 한글");

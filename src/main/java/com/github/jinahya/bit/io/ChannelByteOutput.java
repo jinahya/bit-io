@@ -52,6 +52,9 @@ class ChannelByteOutput
      * {@link ByteBuffer#clear() reset} so that it starts with full remaining space; only its
      * {@link ByteBuffer#capacity() capacity} matters.
      *
+     * @implNote Each {@link WritableByteChannel#write(ByteBuffer) channel write} transfers at most the buffer's
+     *         {@link ByteBuffer#capacity() capacity} bytes, so a small capacity costs throughput; with a capacity
+     *         of {@code 1}, every byte takes its own channel write.
      * @param target the channel to which bytes are written; must not be {@code null}.
      * @param buffer the buffer in which bytes are stored before written to the channel; must not be {@code null} and
      *               must have a non-zero {@link ByteBuffer#capacity() capacity}.
@@ -72,6 +75,9 @@ class ChannelByteOutput
      * Creates a new instance with specified channel and a newly {@link ByteBuffer#allocate(int) allocated} buffer of
      * specified capacity.
      *
+     * @implNote Each {@link WritableByteChannel#write(ByteBuffer) channel write} transfers at most {@code capacity}
+     *         bytes, so a small capacity costs throughput; with a capacity of {@code 1}, every byte takes its own
+     *         channel write.
      * @param target   the channel to which bytes are written; must not be {@code null}.
      * @param capacity the capacity of the internal buffer; must be positive.
      * @throws NullPointerException     if {@code target} is {@code null}.

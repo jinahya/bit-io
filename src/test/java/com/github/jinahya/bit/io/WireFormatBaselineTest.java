@@ -194,7 +194,8 @@ class WireFormatBaselineTest {
         // ------------------------------------------------------------------------------------------------- objects
         addObject("bytes-signed8", new ByteArrayWriter(16, false, Byte.SIZE), new ByteArrayReader(16, false, Byte.SIZE),
                   new byte[]{1, -2, 127});
-        addObject("bytes-unsigned7", new ByteArrayWriter(5, true, Byte.SIZE - 1), new ByteArrayReader(5, true, Byte.SIZE - 1),
+        addObject("bytes-unsigned7", new ByteArrayWriter(5, true, Byte.SIZE - 1),
+                  new ByteArrayReader(5, true, Byte.SIZE - 1),
                   new byte[]{0, 127});
         addObject("bytes-signed-5", new ByteArrayWriter(10, false, 5), new ByteArrayReader(10, false, 5),
                   new byte[]{-16, 15});

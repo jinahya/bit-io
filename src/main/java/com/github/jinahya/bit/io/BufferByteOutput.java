@@ -46,9 +46,7 @@ public class BufferByteOutput
 
     /**
      * Returns a new byte output that writes bytes to the specified writable byte channel, draining each byte to the
-     * channel as it is written so nothing is left buffered. It issues one
-     * {@link WritableByteChannel#write(ByteBuffer) channel write} per byte; this is simple but <strong>not</strong>
-     * efficient for high-throughput writing; when throughput matters, wrap the target in a buffering layer instead.
+     * channel as it is written so nothing is left buffered.
      *
      * <p>The {@code channel} is expected to be in <em>blocking</em> mode; it is the caller's responsibility. The
      * returned output retries a {@link WritableByteChannel#write(ByteBuffer) channel write} which writes no bytes,
@@ -56,6 +54,10 @@ public class BufferByteOutput
      * keeps writing no bytes), {@link ByteOutput#write(int) write(int)} busy-waits, occupying the calling thread, until
      * the channel accepts the byte.</p>
      *
+     * @implNote The returned output writes through a buffer of capacity {@code 1}, issuing one
+     *         {@link WritableByteChannel#write(ByteBuffer) channel write} per byte. This is simple but
+     *         <strong>not</strong> efficient for high-throughput writing; when throughput matters, wrap the channel in
+     *         a buffering layer.
      * @param channel the writable byte channel to which bytes are written; must not be {@code null}.
      * @return a new byte output writing to {@code channel}.
      * @throws NullPointerException if {@code channel} is {@code null}.

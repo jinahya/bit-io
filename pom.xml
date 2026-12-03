@@ -119,6 +119,24 @@
             <!-- document the Java 22 classes of the multi-release jar, too -->
             <release>22</release>
             <sourcepath>${project.basedir}/src/main/java${path.separator}${project.basedir}/src/main/java22</sourcepath>
+            <!-- JDK-style block tags; unknown to the javadoc tool unless registered -->
+            <tags>
+              <tag>
+                <name>apiNote</name>
+                <placement>a</placement>
+                <head>API Note:</head>
+              </tag>
+              <tag>
+                <name>implSpec</name>
+                <placement>a</placement>
+                <head>Implementation Requirements:</head>
+              </tag>
+              <tag>
+                <name>implNote</name>
+                <placement>a</placement>
+                <head>Implementation Note:</head>
+              </tag>
+            </tags>
           </configuration>
         </plugin>
         <plugin>

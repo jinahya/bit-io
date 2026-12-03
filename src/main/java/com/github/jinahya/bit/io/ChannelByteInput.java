@@ -47,6 +47,9 @@ class ChannelByteInput
      * that it starts <em>drained</em> (no {@link ByteBuffer#hasRemaining() remaining}); only its
      * {@link ByteBuffer#capacity() capacity} matters.
      *
+     * @implNote Each {@link ReadableByteChannel#read(ByteBuffer) channel read} transfers at most the buffer's
+     *         {@link ByteBuffer#capacity() capacity} bytes, so a small capacity costs throughput; with a capacity
+     *         of {@code 1}, every byte takes its own channel read.
      * @param source the channel from which bytes are read; must not be {@code null}.
      * @param buffer a byte buffer for reading bytes from the {@code channel}; must not be {@code null} and must have a
      *               non-zero {@link ByteBuffer#capacity() capacity}.
@@ -67,6 +70,9 @@ class ChannelByteInput
      * Creates a new instance with specified channel and a newly {@link ByteBuffer#allocate(int) allocated} buffer of
      * specified capacity.
      *
+     * @implNote Each {@link ReadableByteChannel#read(ByteBuffer) channel read} transfers at most {@code capacity}
+     *         bytes, so a small capacity costs throughput; with a capacity of {@code 1}, every byte takes its own
+     *         channel read.
      * @param source   the channel from which bytes are read; must not be {@code null}.
      * @param capacity the capacity of the internal buffer; must be positive.
      * @throws NullPointerException     if {@code source} is {@code null}.

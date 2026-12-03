@@ -39,7 +39,7 @@ public class ByteArrayWriter
     /**
      * A {@link ByteArrayWriter} that writes each element as a signed value.
      *
-     * @deprecated Use {@link #ByteArrayWriter(int, boolean, int)
+     * @deprecated Use {@link ByteArrayWriter#ByteArrayWriter(int, boolean, int)
      *             new ByteArrayWriter(lengthSize, false, elementSize)} instead.
      */
     @Deprecated(forRemoval = true)
@@ -60,7 +60,7 @@ public class ByteArrayWriter
     /**
      * A {@link ByteArrayWriter} that writes each element as a signed 8-bit value.
      *
-     * @deprecated Use {@link #ByteArrayWriter(int, boolean, int)
+     * @deprecated Use {@link ByteArrayWriter#ByteArrayWriter(int, boolean, int)
      *             new ByteArrayWriter(lengthSize, false, Byte.SIZE)} instead.
      */
     @Deprecated(forRemoval = true)
@@ -80,7 +80,7 @@ public class ByteArrayWriter
     /**
      * A {@link ByteArrayWriter} that writes each element as an unsigned value.
      *
-     * @deprecated Use {@link #ByteArrayWriter(int, boolean, int)
+     * @deprecated Use {@link ByteArrayWriter#ByteArrayWriter(int, boolean, int)
      *             new ByteArrayWriter(lengthSize, true, elementSize)} instead.
      */
     @Deprecated(forRemoval = true)
@@ -101,7 +101,7 @@ public class ByteArrayWriter
     /**
      * A {@link ByteArrayWriter} that writes each element as an unsigned 7-bit value.
      *
-     * @deprecated Use {@link #ByteArrayWriter(int, boolean, int)
+     * @deprecated Use {@link ByteArrayWriter#ByteArrayWriter(int, boolean, int)
      *             new ByteArrayWriter(lengthSize, true, Byte.SIZE - 1)} instead.
      */
     @Deprecated(forRemoval = true)
@@ -125,8 +125,8 @@ public class ByteArrayWriter
      *                        ({@value java.lang.Integer#SIZE} - {@code 1}), both inclusive.
      * @param elementUnsigned a flag for writeing each element as an unsigned value; {@code true} for unsigned,
      *                        {@code false} for signed.
-     * @param elementSize     the number of bits for each element; between {@code 1} and ({@value java.lang.Byte#SIZE}
-     *                        - (elementUnsigned ? {@code 1} : {@code 0})), both inclusive.
+     * @param elementSize     the number of bits for each element; between {@code 1} and ({@value java.lang.Byte#SIZE} -
+     *                        (elementUnsigned ? {@code 1} : {@code 0})), both inclusive.
      * @throws IllegalArgumentException if {@code lengthSize} or {@code elementSize} is not valid.
      */
     public ByteArrayWriter(final int lengthSize, final boolean elementUnsigned, final int elementSize) {
